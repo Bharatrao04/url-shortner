@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Short Link</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 60px auto; padding: 0 16px; }
+    input, button { width: 100%; padding: 12px; margin: 6px 0; font-size: 16px; box-sizing: border-box; }
+    button { background: #2563eb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    .error { color: #b91c1c; }
+    .result { background: #ecfdf5; padding: 12px; border-radius: 6px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>URL Shortener</h1>
+  <form method="POST">
+    <input type="text" name="url" placeholder="Paste your long URL (https://...)" required>
+    <input type="text" name="alias" placeholder="Custom alias (optional)">
+    <button type="submit">Shorten</button>
+  </form>
+
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if short_url %}
+    <div class="result">
+      Your short link: <a href="{{ short_url }}" target="_blank">{{ short_url }}</a><br>
+      Stats: <a href="{{ short_url.replace(request.host_url, request.host_url ~ 'stats/') }}">view clicks</a>
+    </div>
+  {% endif %}
+</body>
+</html>
